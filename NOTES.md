@@ -105,6 +105,43 @@ Il faut vérifier les règles dans un ordre fixe pour garantir un comportement p
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+### 1. Pourquoi garde-t-on l'argent en entiers (Ariary) plutôt qu'en nombres à virgule ?
+
+On conserve les montants en entiers, car l'Ariary est manipulé ici sans avoir besoin de fractions. Cela évite les erreurs de précision liées aux nombres flottants (`float`) en informatique.
+
+En PHP, l'expression :
+
+```php
+var_dump(0.1 + 0.2 == 0.3);
+```
+
+renvoie :
+
+```text
+bool(false)
+```
+
+Cela s'explique par le fait que les nombres décimaux comme `0.1` et `0.2` ne peuvent pas toujours être représentés exactement en mémoire avec le format binaire utilisé par les nombres flottants. Leur addition produit donc une petite différence de précision.
+
+En utilisant des entiers pour représenter les montants en Ariary, on évite ce problème et on obtient des calculs monétaires plus fiables. Pour les arrondis, on utilise notamment `intdiv()`.
+
+### 2. Pourquoi marquer la réservation « annulée » plutôt que de supprimer la ligne ?
+
+On marque une réservation comme « annulée » afin de conserver son historique dans la base de données, au lieu de supprimer définitivement son enregistrement.
+
+Une suppression ferait notamment perdre :
+- **L'historique de la réservation** : le nom du client, le menu choisi, le nombre de couverts, les dates et le montant prévu.
+- **La trace de l'annulation** : on ne pourrait plus savoir qu'une réservation avait existé puis avait été annulée.
+
+En conservant la ligne avec le statut `annulee`, on garde une trace de l'opération. De plus, la vérification de disponibilité peut exclure les réservations annulées grâce à la condition `statut = 'confirmee'`.
+
+### 3. Pourquoi passer la date du jour en paramètre plutôt que de lire l'horloge du serveur ?
+
+Passer la date du jour en paramètre permet de rendre les calculs indépendants de l'horloge réelle du serveur.
+
+Cela présente deux avantages importants pour les tests :
+
+- **Des tests reproductibles** : on peut utiliser toujours la même date de référence et obtenir les mêmes résultats, même si les tests sont exécutés à des jours différents.
+- **La simulation de différentes situations** : on peut tester facilement une réservation passée, présente ou future en modifiant uniquement la date fournie, sans changer l'horloge du serveur.
+
+Cette méthode rend donc les tests plus fiables, prévisibles et faciles à répéter.
