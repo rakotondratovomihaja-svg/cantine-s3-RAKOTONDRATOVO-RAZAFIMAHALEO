@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\ControleR3R4;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -74,7 +75,37 @@ Flight::route('POST /reserver', function () {
         }
     }
 
-    if ($message === null) {
+    // R3 : vérifier le délai minimum de préparation.
+    if ($message === '') {
+
+        if (
+            !ControleR3R4::verifierDelaiPreparation(
+                $dateJour,
+                $dateDebutTexte
+            )
+        ) {
+            $message = 'R3 : le premier jour doit être au moins 2 jours après la date du jour.';
+        }
+    }
+
+    // R4 : vérifier la disponibilité des couverts.
+    if ($message === '') {
+
+        if (
+            !ControleR3R4::verifierDisponibilite(
+                $pdo,
+                $dateDebutTexte,
+                $dateFinTexte,
+                (int) $couvertsTexte
+            )
+        ) {
+            $message = 'R4 : la capacité maximale de 120 couverts par jour serait dépassée.';
+        }
+    }
+
+
+
+    if ($message === '') {
         $enregistrer = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)

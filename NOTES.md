@@ -87,10 +87,21 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 ## Réponses aux questions de réflexion
 
 ### Niveau 1
+## Réponses aux questions
 
-1. 
-2. 
-3. 
+1. Les champs du formulaire sont en texte libre. Pourquoi ne pas compter seulement sur les contrôles du navigateur (champ « nombre », champ « date ») ?
+
+Les contrôles du navigateur améliorent la saisie, mais ils ne garantissent pas la validité des données. Un utilisateur peut contourner ces contrôles ou envoyer directement une requête HTTP avec des valeurs incorrectes. Il est donc indispensable de vérifier toutes les données côté serveur avant d'effectuer une opération sur la base de données.
+
+2. Une réservation annulée ne doit jamais compter dans la disponibilité. Dans votre code, à quel endroit cette règle est-elle appliquée ? Que verrait Mme Hanta si on l'oubliait ?
+
+Cette règle est appliquée dans la requête SQL de la méthode `verifierDisponibilite()` du fichier `src/ControleR3R4.php`, grâce à la condition `WHERE statut = 'confirmee'`. Elle permet de comptabiliser uniquement les réservations confirmées. Si cette condition était oubliée, la réservation annulée de Mme Hanta (50 couverts) serait encore comptabilisée. Elle pourrait donc voir une nouvelle réservation refusée à tort à cause d'une capacité considérée comme déjà occupée.
+
+3. Pourquoi vérifier les règles dans un ordre fixe ? Donnez un exemple de saisie qui viole deux règles à la fois, et indiquez laquelle s'affiche.
+
+Il faut vérifier les règles dans un ordre fixe pour garantir un comportement prévisible et afficher toujours la première erreur rencontrée. L'ordre imposé est R1, puis R2, R3 et R4. Par exemple, si la date du jour fournie est le 10 mars et que le client demande une réservation à partir du 11 mars avec 11 couverts, alors que 110 couverts sont déjà réservés ce jour-là, la saisie viole R3 (délai insuffisant) et R4 (capacité dépassée). C'est le message de R3 qui s'affiche, car cette règle est vérifiée avant R4.
+
+
 
 ### Niveau 2
 

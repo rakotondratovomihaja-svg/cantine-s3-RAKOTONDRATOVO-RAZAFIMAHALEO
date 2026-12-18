@@ -22,3 +22,4 @@ CREATE TABLE reservations (
     date_annulation  TEXT,               -- vide tant que la réservation n'est pas annulée
     remboursement    INTEGER NOT NULL DEFAULT 0
 );
+
