@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\ControleR3R4;
+use App\CalculMontant;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -42,16 +43,29 @@ Flight::route('POST /reserver', function () {
     $message = '';
     $type = 'erreur';
 
+
     // R1 : vérifier le nom, les couverts et le menu.
-    $menuExiste = $pdo->prepare('SELECT 1 FROM menus WHERE code = ?');
-    $menuExiste->execute([$menu]);
+    $requeteMenu = $pdo->prepare(
+        'SELECT prix FROM menus WHERE code = ?'
+    );
+
+    $requeteMenu->execute([$menu]);
+
+    $prixCouvert = $requeteMenu->fetchColumn();
+
     $couvertsValides = ctype_digit($couvertsTexte)
         && (int) $couvertsTexte >= 1
         && (int) $couvertsTexte <= 50;
 
-    if (mb_strlen($client) < 1 || mb_strlen($client) > 40 || !$couvertsValides || !$menuExiste->fetchColumn()) {
+    if (
+        mb_strlen($client) < 1
+        || mb_strlen($client) > 40
+        || !$couvertsValides
+        || $prixCouvert === false
+    ) {
         $message = 'R1 : nom, couverts ou menu invalide.';
     }
+
 
     // R2 : vérifier le format, la réalité et la durée des dates.
     if ($message === '') {
@@ -106,23 +120,41 @@ Flight::route('POST /reserver', function () {
 
 
     if ($message === '') {
+
+        // Calculer le montant avec R5, R6 et R7.
+        $montant = CalculMontant::calculerMontant(
+            (int) $couvertsTexte,
+            (int) $prixCouvert,
+            $dateJour,
+            $dateDebutTexte,
+            $dateFinTexte
+        );
+
+        // Enregistrer la réservation avec le montant calculé.
         $enregistrer = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES
-                (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+            VALUES
+                (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
         );
+
         $enregistrer->execute([
             'client' => $client,
             'menu' => $menu,
             'couverts' => (int) $couvertsTexte,
             'date_debut' => $dateDebutTexte,
             'date_fin' => $dateFinTexte,
+            'montant' => $montant,
             'date_reservation' => $dateJour,
         ]);
-        $message = 'Réservation confirmée.';
+
+        // Afficher le montant calculé.
+        $message = 'Réservation confirmée. Montant : '
+            . number_format($montant, 0, ',', ' ') . ' Ar.';
+
         $type = 'succes';
     }
+
 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
