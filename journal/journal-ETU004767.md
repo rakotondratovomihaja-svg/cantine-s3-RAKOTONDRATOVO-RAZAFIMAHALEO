@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | 14:51|T1 |47199da | |RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , aucun|
 | 15:01 |T2 |ca27147 | |RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , aucun |
 | 2026-12-18 |T4 |c0fedad | N1-17 -> N1-24| RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , les dates inserer dans le navigateur avait des espace donc les donne de test comme le numero 17 etait refuse,mais cela a ete corrige|
-| 2026-12-18 | T6| Pas encore de commit | | Relecture de B à faire |
+| 2026-12-18 | T6| 6eecd68 | | Relecture de B à faire |
 
 ## Difficultés rencontrées
 

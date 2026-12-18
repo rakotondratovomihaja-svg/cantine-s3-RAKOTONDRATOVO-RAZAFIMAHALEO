@@ -15,7 +15,7 @@ Une ligne par demande.
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | GitHub Copilot | M'aider à créer la route `POST /reserver` avec les contrôles R1 à R4. | version plus simple, sans `preg_match`| `php -l public/index.php` : aucune erreur de syntaxe. | 47199da |
 | 2 | 2026-12-18 | GitHub Copilot | Comprendre pourquoi une saisie de dates valides affiche une erreur R2. | Réponse à vérifier : l'explication par les champs vides ou les espaces était une hypothèse, pas une cause confirmée. | Test isolé avec `php -r` : `2026-03-04` passe le parseur PHP. La requête réelle du navigateur n'a pas encore été diagnostiquée. | ca27147 |
-| 3 | 2026-12-18 | GitHub Copilot |corrige ma route `POST /annuler/@id` pour appliquer R8. | Code repris dans `public/index.php` | `php -l` réussi ; | À renseigner après commit |
+| 3 | 2026-12-18 | GitHub Copilot |corrige ma route `POST /annuler/@id` pour appliquer R8. | Code repris dans `public/index.php` | `php -l` réussi ; | 6eecd68 |
 
 ## Bilan personnel
 
