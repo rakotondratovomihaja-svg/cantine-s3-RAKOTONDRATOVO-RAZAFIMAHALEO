@@ -227,7 +227,7 @@ Flight::route('POST /annuler/@id', function ($id) {
             }
         }
     }
-
+ 
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
