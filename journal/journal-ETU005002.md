@@ -11,7 +11,7 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 18/12/2026 15:12 | T3 — Implémentation des règles R3 et R4 | `f3fa910` | À compléter avec les tests R3/R4 exécutés | Relecture par A (ETU004767), selon vérification à confirmer |
-| 18/12/2026 15:42 | Relecture croisée de T1 et T2 (R1 et R2) | — | N1-01 à N1-14 | B (ETU005002) a testé le travail de A : règles R1 et R2 vérifiées. |
+| 18/12/2026 15:42 | Relecture croisée de T1 et T2 (R1 et R2) | 2e643c5 | N1-01 à N1-14 | B (ETU005002) a testé le travail de A : règles R1 et R2 vérifiées. |
 
 ## Difficultés rencontrées
 
