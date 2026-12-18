@@ -14,12 +14,13 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 | 14:51|T1 |47199da | |RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , aucun|
 | 15:01 |T2 |ca27147 | |RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , aucun |
-| 2026-12-18 |T4 |c0fedad | | RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , les dates inserer dans le navigateur avait des espace donc les donne de test comme le numero 17 etait refuse,mais cela a ete corrige|
+| 2026-12-18 |T4 |c0fedad | N1-17 -> N1-24| RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka , les dates inserer dans le navigateur avait des espace donc les donne de test comme le numero 17 etait refuse,mais cela a ete corrige|
+| 2026-12-18 | T6| Pas encore de commit | | Relecture de B à faire |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+Pour calculer le remboursement, il fallait comparer la date du jour reçue dans le formulaire avec le premier jour de la réservation, sans utiliser l'horloge du serveur. J'ai vérifié les cas de remboursement complet, à 50 % et nul, ainsi que les refus, sur une copie temporaire de la base pour ne pas modifier les données de travail.
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+La route d'annulation met à jour la réservation au lieu de supprimer sa ligne : le statut, la date d'annulation et le remboursement changent, mais le montant initial est conservé. Pour le remboursement de 50 %, `intdiv($montant * 50, 100)` permet de garder un résultat entier en Ariary. Les cas de test doivent couvrir les limites (7 jours, 3 jours, 2 jours) et les refus (réservation commencée, déjà annulée, numéro inconnu).
