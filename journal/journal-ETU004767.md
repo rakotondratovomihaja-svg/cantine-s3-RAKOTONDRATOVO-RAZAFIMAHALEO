@@ -1,12 +1,10 @@
-# Journal de travail : ETU<numéro>
+# Journal de travail : ETU004767
 
-> Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
-
-- **Nom et prénom** : 
-- **Numéro d'étudiant** : ETU
-- **Rôle dans le binôme** : A ou B
-- **Dépôt** : 
-- **Binôme** : 
+- **Nom et prénom** : RAKOTONDRATOVO Mihajamampionona Koloina Valimbavak
+- **Numéro d'étudiant** : ETU004767
+- **Rôle dans le binôme** : A
+- **Dépôt** : https://github.com/rakotondratovomihaja-svg/cantine-s3-RAKOTONDRATOVO-RAZAFIMAHALEO.git
+- **Binôme** : RAZAFIMAHALEO Peter Précieux Netanyahou (ETU005002)
 
 ## Journal des tâches
 

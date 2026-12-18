@@ -22,6 +22,26 @@ Flight::route('GET /', function () {
     ]);
 });
 
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+    $client = trim($_POST['client'] ?? '');
+    $menu = $_POST['menu'] ?? '';
+    $couvertsTexte = trim($_POST['couverts'] ?? '');
+    $dateDebutTexte = $_POST['date_debut'] ?? '';
+    $dateFinTexte = $_POST['date_fin'] ?? '';
+    $dateJour = $_POST['date_jour'] ?? '';
+    $saisie = [
+        'client' => $_POST['client'] ?? '',
+        'menu' => $menu,
+        'couverts' => $_POST['couverts'] ?? '',
+        'date_debut' => $dateDebutTexte,
+        'date_fin' => $dateFinTexte,
+    ];
+
+    $message = '';
+    $type = 'erreur';
+});
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
